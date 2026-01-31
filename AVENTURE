@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Quieres ser mi Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', cursive;
+      background: linear-gradient(135deg, #7ec8ff, #a0f0c0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 30px 40px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 420px;
+      position: relative;
+    }
+
+    h1 { color: #2b6cb0; margin-bottom: 10px; }
+    p { font-size: 18px; color: #333; margin-bottom: 25px; min-height: 60px; }
+
+    .buttons { display: flex; gap: 10px; }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover { transform: scale(1.05); }
+
+    .yes { background: #3182ce; color: white; }
+    .no { background: #718096; color: white; }
+    .maybe { background: #4a5568; color: white; }
+
+    .emoji {
+      position: absolute;
+      font-size: 32px;
+      animation: floatUp 2.5s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-180px) scale(1.6); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>💙 ¿Quieres ser mi Valentine? 💙</h1>
+    <p id="message">
+      Me haría muy feliz que seas mi Valentine este <strong>14 de febrero</strong>.
+      ¿Te animas a vivir esta aventura conmigo?
+    </p>
+    <div class="buttons">
+      <button class="yes" onclick="reaction('yes')">Sí</button>
+      <button class="no" onclick="reaction('no')">No</button>
+      <button class="maybe" onclick="reaction('maybe')">Tal vez</button>
+    </div>
+  </div>
+
+  <script>
+    const audioYes = new Audio('https://assets.mixkit.co/music/preview/mixkit-romantic-piano-143.mp3');
+
+    function reaction(type) {
+      if (type === 'yes') {
+        audioYes.play().catch(() => {});
+        const phoneNumber = '50495659464';
+        const messageWA = 'SI, A TODO CONTIGO';
+        window.open(
+          'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(messageWA),
+          '_blank'
+        );
+        showFinal();
+      }
+
+      for (let i = 0; i < 30; i++) {
+        const span = document.createElement('span');
+        span.className = 'emoji';
+        span.textContent = '💙';
+        span.style.left = Math.random() * window.innerWidth + 'px';
+        span.style.top = window.innerHeight - 60 + 'px';
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 2500);
+      }
+    }
+
+    function showFinal() {
+      const overlay = document.createElement('div');
+      overlay.style.position = 'fixed';
+      overlay.style.inset = '0';
+      overlay.style.background = 'rgba(0,0,0,0.6)';
+      overlay.style.display = 'flex';
+      overlay.style.alignItems = 'center';
+      overlay.style.justifyContent = 'center';
+      overlay.innerHTML = `
+        <div style="background:#fff;border-radius:20px;padding:30px;max-width:420px;text-align:center">
+          <h2 style="color:#2b6cb0">💙 ¡Entonces es oficial! 💙</h2>
+          <p>Esta aventura acaba de comenzar…</p>
+          <p><strong>Con amor 💙</strong></p>
+          <button onclick="this.closest('div').parentElement.remove()"
+            style="margin-top:10px;padding:10px 16px;border-radius:12px;border:none;background:#3182ce;color:#fff">
+            Cerrar
+          </button>
+        </div>`;
+      document.body.appendChild(overlay);
+    }
+  </script>
+
+</body>
+</html>
